@@ -1,0 +1,72 @@
+//1. Write a program to count the number of vowels, consonants, digits, and special characters in a string.
+#include <stdio.h>
+#include <ctype.h>
+
+int main() {
+    char str[200];
+    int vowels = 0, consonants = 0, digits = 0, special = 0;
+    
+    printf("Enter a string: ");
+    fgets(str, sizeof(str), stdin);
+    
+    for (int i = 0; str[i] != '\0'; i++) {
+        char ch = tolower(str[i]);
+        
+        if (ch >= 'a' && ch <= 'z') {
+            if (ch == 'a' || ch == 'e' || ch == 'i' || ch == 'o' || ch == 'u')
+                vowels++;
+            else
+                consonants++;
+        } 
+        else if (ch >= '0' && ch <= '9') {
+            digits++;
+        } 
+        else if (ch != ' ' && ch != '\n') {
+            special++;
+        }
+    }
+    
+    printf("Vowels: %d\n", vowels);
+    printf("Consonants: %d\n", consonants);
+    printf("Digits: %d\n", digits);
+    printf("Special Characters: %d\n", special);
+    
+    return 0;
+}
+
+
+//2. Write a program that takes a string and checks whether it is a palindrome (without using strrev()).
+#include <stdio.h>
+#include <string.h>
+#include <ctype.h>
+
+int main() {
+    char str[200], cleanStr[200];
+    int len = 0, isPalindrome = 1;
+    
+    printf("Enter a string: ");
+    fgets(str, sizeof(str), stdin);
+    
+    // Remove spaces and convert to lowercase
+    for (int i = 0; str[i] != '\0'; i++) {
+        if (isalnum(str[i])) {
+            cleanStr[len++] = tolower(str[i]);
+        }
+    }
+    cleanStr[len] = '\0';
+    
+    // Check palindrome
+    for (int i = 0; i < len / 2; i++) {
+        if (cleanStr[i] != cleanStr[len - i - 1]) {
+            isPalindrome = 0;
+            break;
+        }
+    }
+    
+    if (isPalindrome)
+        printf("The string is a palindrome.\n");
+    else
+        printf("The string is NOT a palindrome.\n");
+    
+    return 0;
+}
